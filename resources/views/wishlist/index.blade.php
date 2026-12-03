@@ -1,13 +1,18 @@
 @extends('layouts.main')
 
-@section('title', 'Wishlist - JajanSnack')
+@section('title', 'Wishlist - Sari Inten')
 
 @section('content')
-<div class="container py-5">
+<div class="container py-4 py-md-5">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold mb-0">Wishlist Saya</h3>
-        <span class="text-muted">{{ $wishlists->total() }} Produk</span>
+        <div>
+            <span class="text-brand fw-semibold text-uppercase small" style="letter-spacing: 0.08em;">Favorit</span>
+            <h2 class="fw-bold text-cocoa mb-0">Wishlist Saya</h2>
+        </div>
+        <span class="badge rounded-pill px-3 py-2" style="background-color: var(--si-amber-light); color: var(--si-amber-dark);">
+            {{ $wishlists->total() }} Produk
+        </span>
     </div>
 
     {{-- Notifikasi --}}

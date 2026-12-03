@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Checkout Berhasil - JajanSnack')
+@section('title', 'Checkout Berhasil - Sari Inten')
 
 @section('content')
 <div class="container py-5">
@@ -19,7 +19,7 @@
                     <!-- Judul -->
                     <h2 class="fw-bold text-success mb-3">Checkout Berhasil!</h2>
                     <p class="text-muted mb-4">
-                        Terima kasih telah berbelanja di <strong>JajanSnack</strong>.<br>
+                        Terima kasih telah berbelanja di <strong>UMKM Sari Inten</strong>.<br>
                         Berikut adalah detail pesanan Anda:
                     </p>
 
@@ -39,7 +39,7 @@
                         <h5 class="fw-semibold text-dark mb-3">💳 Transfer Bank</h5>
                         <p class="mb-2"><strong>🏦 Bank:</strong> BCA</p>
                         <p class="mb-2"><strong>💳 No. Rekening:</strong> 1234567890</p>
-                        <p class="mb-3"><strong>👤 A/N:</strong> Jajan Snack Indonesia</p>
+                        <p class="mb-3"><strong>👤 A/N:</strong> UMKM Sari Inten</p>
 
                         @if(!$order->payment_proof)
                         <div class="alert alert-warning mt-3 mb-3">
