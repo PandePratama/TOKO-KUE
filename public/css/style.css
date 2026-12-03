@@ -1,40 +1,226 @@
+/* ==========================================================================
+   SARI INTEN — Kaliadrem Khas Bali Design System
+   Warm Palm Sugar Caramel, Roasted Coconut & Sesame Cream Palette
+   ========================================================================== */
+
+:root {
+    --si-cream: #fffaf2;
+    --si-cream-dark: #f7efe1;
+    --si-surface: #ffffff;
+    --si-amber: #b45309;
+    --si-amber-dark: #92400e;
+    --si-amber-light: #fef3c7;
+    --si-brown: #6b4226;
+    --si-cocoa: #3d2516;
+    --si-text: #291d16;
+    --si-muted: #6c5b50;
+    --si-border: #eadfce;
+    --si-green: #15803d;
+    --si-shadow-sm: 0 2px 10px rgba(61, 37, 22, 0.06);
+    --si-shadow-md: 0 10px 28px rgba(61, 37, 22, 0.1);
+    --si-radius: 16px;
+}
+
 body {
-    background-color: #fff7e6;
+    background-color: var(--si-cream);
+    color: var(--si-text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-.navbar-brand {
+h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.text-brand {
+    color: var(--si-amber) !important;
+}
+
+.text-cocoa {
+    color: var(--si-cocoa) !important;
+}
+
+.bg-cream {
+    background-color: var(--si-cream) !important;
+}
+
+.bg-cream-dark {
+    background-color: var(--si-cream-dark) !important;
+}
+
+/* Buttons */
+.btn-brand {
+    background: linear-gradient(135deg, var(--si-amber), var(--si-brown));
+    color: #fff !important;
+    border: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    color: #fff !important;
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(180, 83, 9, 0.28);
+}
+
+.btn-outline-brand {
+    color: var(--si-amber);
+    border: 1.5px solid var(--si-amber);
+    background-color: transparent;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-brand:hover,
+.btn-outline-brand:focus {
+    background-color: var(--si-amber);
+    color: #fff;
+}
+
+/* ==========================================================================
+   NAVBAR & MOBILE BOTTOM NAVIGATION
+   ========================================================================== */
+
+.si-navbar {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--si-border);
+    z-index: 1030;
+}
+
+.si-navbar .navbar-brand {
+    color: var(--si-cocoa);
     font-weight: 700;
-    color: #d97706;
+    letter-spacing: -0.02em;
 }
 
-/* Pastikan dropdown tampil di atas header-bottom */
-.navbar .dropdown-menu {
-    z-index: 1055;
-    /* Lebih tinggi dari sticky header */
+.si-brand-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--si-amber);
+    font-weight: 600;
+    display: block;
+    line-height: 1.1;
 }
 
-.header-bottom {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    /* Lebih rendah dari dropdown */
+.si-nav-link {
+    color: var(--si-text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 999px;
+    transition: all 0.2s ease;
 }
 
+.si-nav-link:hover,
+.si-nav-link.active {
+    color: var(--si-amber);
+    background-color: var(--si-amber-light);
+}
+
+.si-search-form {
+    background-color: var(--si-cream);
+    border: 1px solid var(--si-border);
+    border-radius: 999px;
+    padding: 0.2rem 0.5rem 0.2rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.si-search-form:focus-within {
+    border-color: var(--si-amber);
+    box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12);
+    background-color: #fff;
+}
+
+.si-search-form input {
+    font-size: 0.9rem;
+    box-shadow: none !important;
+}
+
+.si-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--si-cocoa);
+    background-color: var(--si-cream);
+    border: 1px solid var(--si-border);
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.si-icon-btn:hover {
+    background-color: var(--si-amber-light);
+    color: var(--si-amber);
+    border-color: var(--si-amber);
+}
+
+/* Mobile Bottom Nav */
+.si-mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--si-border);
+    box-shadow: 0 -4px 20px rgba(61, 37, 22, 0.08);
+    z-index: 1040;
+    padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+}
+
+.si-mobile-bottom-nav .nav-item-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--si-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 10px;
+    position: relative;
+}
+
+.si-mobile-bottom-nav .nav-item-link i {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+}
+
+.si-mobile-bottom-nav .nav-item-link.active {
+    color: var(--si-amber);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
 
 .hero-section {
     position: relative;
     background: url("/images/jaje.jpg") center center/cover no-repeat;
-    height: 80vh;
-    color: white;
+    min-height: 76vh;
+    color: #fff;
+    overflow: hidden;
 }
 
 .hero-section .overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        rgba(38, 20, 10, 0.86) 0%,
+        rgba(61, 37, 22, 0.72) 55%,
+        rgba(180, 83, 9, 0.45) 100%
+    );
 }
 
 .hero-section .container {
@@ -42,170 +228,245 @@ body {
     z-index: 2;
 }
 
-.btn-add-cart {
-    background-color: #f59e0b;
-    color: white;
-    border: none;
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(254, 243, 199, 0.18);
+    border: 1px solid rgba(254, 243, 199, 0.4);
+    color: #fde68a;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(6px);
 }
 
-.btn-add-cart:hover {
-    background-color: #d97706;
-    color: white;
+.hero-ingredient-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    backdrop-filter: blur(4px);
 }
 
-footer {
-    background-color: #7f574c;
-    color: white;
-    padding: 2rem 1rem;
-}
-
-.product-card img {
-    height: 300px;
-    width: 300px;
-    object-fit: cover;
-    border-top-left-radius: .5rem;
-    border-top-right-radius: .5rem;
-}
+/* ==========================================================================
+   FEATURE / VALUE CARDS
+   ========================================================================== */
 
 .shipping-item {
-    border: 1px solid #7f574c;
-    padding: 30px 20px;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-    background-color: #fff;
+    border: 1px solid var(--si-border);
+    padding: 1.75rem 1.5rem;
+    border-radius: var(--si-radius);
+    transition: all 0.25s ease;
+    background-color: var(--si-surface);
+    box-shadow: var(--si-shadow-sm);
+    height: 100%;
 }
 
 .shipping-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    box-shadow: var(--si-shadow-md);
+    border-color: rgba(180, 83, 9, 0.35);
 }
 
 .shipping-img {
-    width: 70px;
-    height: 70px;
-    background-color: #7f574c;
-    /* Hijau muda */
-    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--si-amber), var(--si-brown));
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #fff;
+    font-size: 1.65rem;
+    box-shadow: 0 6px 16px rgba(180, 83, 9, 0.22);
 }
 
-.shipping-img img {
-    width: 35px;
-    height: 35px;
-    filter: brightness(0) invert(1);
-    /* Biar ikon putih */
-}
-
-.shipping-content .title {
-    font-size: 1.1rem;
-    color: #000;
-}
-
-.shipping-content .short-desc {
-    color: #333;
-    font-size: 0.95rem;
-}
+/* ==========================================================================
+   PRODUCT CARDS (Desktop & Mobile Touch Friendly)
+   ========================================================================== */
 
 .product-card {
-    background-color: #fff;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    background-color: var(--si-surface);
+    border: 1px solid var(--si-border);
+    border-radius: var(--si-radius);
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     position: relative;
+    box-shadow: var(--si-shadow-sm);
 }
 
 .product-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    transform: translateY(-5px);
+    box-shadow: var(--si-shadow-md);
+    transform: translateY(-4px);
+    border-color: rgba(180, 83, 9, 0.35);
 }
 
 .product-img {
-    background-color: #f9f9f9;
-    padding: 30px;
+    background-color: var(--si-cream-dark);
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 250px;
-    position: relative;
-    overflow: hidden;
-    /* penting agar tombol tersembunyi di luar area */
 }
 
 .product-img img {
-    max-width: 100%;
-    max-height: 180px;
-    object-fit: contain;
-    transition: transform 0.3s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
 }
 
 .product-card:hover .product-img img {
     transform: scale(1.05);
 }
 
-/* Hover Action Buttons */
-.product-actions {
+.product-wishlist-btn {
     position: absolute;
-    bottom: -60px;
-    /* posisi awal tersembunyi */
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 10px;
-    opacity: 0;
-    /* sembunyikan */
-    pointer-events: none;
-    /* tidak bisa diklik sebelum muncul */
-    transition: all 0.4s ease;
-    z-index: 10;
-}
-
-.product-card:hover .product-actions {
-    bottom: 15px;
-    /* naik ke atas saat hover */
-    opacity: 1;
-    /* muncul */
-    pointer-events: auto;
-}
-
-.action-btn {
-    width: 40px;
-    height: 40px;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     border: none;
-    background: #fff;
-    border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-    font-size: 18px;
-    transition: all 0.3s ease;
-    display: flex;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--si-cocoa);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: all 0.2s ease;
 }
 
-.action-btn:hover {
-    background: #b45309;
-    color: #fff;
+.product-wishlist-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    transform: scale(1.08);
+}
+
+.product-badge-stock {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 5;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 600;
 }
 
 .product-info {
-    padding: 15px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
 }
 
 .product-name {
-    color: #222;
-    font-weight: 600;
-    margin-bottom: 5px;
+    color: var(--si-cocoa);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .product-price {
-    color: #b45309;
-    font-weight: 600;
-    margin-bottom: 8px;
+    color: var(--si-amber);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+}
+
+.product-min-order {
+    font-size: 0.76rem;
+    color: var(--si-muted);
+    margin-bottom: 0.75rem;
+}
+
+.product-card-footer {
+    position: relative;
+    z-index: 5;
+}
+
+/* ==========================================================================
+   STORY / KALIADREM HIGHLIGHT SECTION
+   ========================================================================== */
+
+.si-story-card {
+    background: var(--si-surface);
+    border: 1px solid var(--si-border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--si-shadow-md);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+footer.si-footer {
+    background-color: var(--si-cocoa);
+    color: #f5ebe0;
+    padding: 3.5rem 0 2rem;
+}
+
+footer.si-footer a {
+    color: #eadfce;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+footer.si-footer a:hover {
+    color: #fbbf24;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    body {
+        padding-bottom: 68px; /* Space for mobile bottom nav */
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        min-height: 62vh;
+        padding: 3rem 0;
+    }
+
+    .product-info {
+        padding: 0.75rem;
+    }
+
+    .product-name {
+        font-size: 0.9rem;
+    }
+
+    .product-price {
+        font-size: 0.95rem;
+    }
+
+    .shipping-item {
+        padding: 1.25rem 1rem;
+    }
 }

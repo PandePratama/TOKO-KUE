@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice #{{ $order->id }} - JajanSnack</title>
+    <title>Invoice #{{ $order->id }} - Sari Inten</title>
     <style>
         * {
             margin: 0;
@@ -230,7 +230,7 @@
         <!-- Header -->
         <div class="header">
             <div class="header-left">
-                <div class="brand-name">JajanSnack</div>
+                <div class="brand-name">UMKM Sari Inten</div>
                 <div class="brand-tagline">Kue &amp; Snack Homemade Berkualitas</div>
             </div>
             <div class="header-right">
@@ -317,7 +317,7 @@
         @if($order->payment_method === 'transfer')
         <div class="note-box">
             <strong>Metode Pembayaran:</strong> Transfer Bank &mdash;
-            BCA No. Rekening <strong>1234567890</strong> a/n Jajan Snack Indonesia
+            BCA No. Rekening <strong>1234567890</strong> a/n UMKM Sari Inten
         </div>
         @else
         <div class="note-box">
@@ -328,7 +328,7 @@
         <!-- Footer -->
         <div class="footer">
             <p class="footer-text">
-                Terima kasih telah berbelanja di <strong>JajanSnack</strong>. &mdash;
+                Terima kasih telah berbelanja di <strong>UMKM Sari Inten</strong>. &mdash;
                 Invoice ini dibuat secara otomatis pada {{ now()->format('d M Y, H:i') }} WIB.
             </p>
         </div>

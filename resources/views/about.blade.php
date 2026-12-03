@@ -1,60 +1,71 @@
 @extends('layouts.main')
 
-@section('title', 'Tentang Kami')
+@section('title', 'Tentang Kami - Sari Inten')
 
 @section('content')
 <!-- HERO SECTION -->
 <section class="about-hero text-center text-white d-flex align-items-center justify-content-center">
     <div class="overlay"></div>
-    <div class="container position-relative">
-        <h1 class="display-5 fw-bold mb-3">Tentang Jajanan Tradisional Bali Kaliadrem</h1>
-        <p class="lead">Melestarikan cita rasa Bali, dari dapur UMKM Sari Inten untuk seluruh Nusantara.</p>
+    <div class="container position-relative py-5">
+        <span class="hero-badge mb-3">
+            <i class="bi bi-geo-alt-fill"></i> UMKM Bali • Sejak 2015
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Tentang UMKM Sari Inten &amp; Kaliadrem</h1>
+        <p class="lead mb-0 mx-auto" style="max-width: 640px;">
+            Melestarikan cita rasa jajanan tradisional Bali, dari dapur Sari Inten untuk seluruh Nusantara.
+        </p>
     </div>
 </section>
 
-<!-- ABOUT SECTION -->
-<section class="about-content py-5">
+<!-- ABOUT KALIADREM SECTION -->
+<section class="py-5">
     <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-6">
-                <img src="{{ asset('images/jaje.jpg') }}" alt="Jajanan Kaliadrem" class="img-fluid rounded-4 shadow-sm">
+                <img src="{{ asset('images/jaje.jpg') }}" alt="Jajanan Kaliadrem Sari Inten"
+                    class="img-fluid rounded-4 shadow-sm w-100 object-fit-cover" style="max-height: 420px;">
             </div>
             <div class="col-lg-6">
-                <h2 class="fw-bold mb-3" style="color:#b45309;">Apa itu Kaliadrem?</h2>
-                <p class="text-muted mb-4" style="text-align: justify;">
-                    <strong>Kaliadrem</strong> adalah salah satu jajanan tradisional khas Bali yang memiliki rasa manis dan gurih dengan aroma khas kelapa dan gula merah.
-                    Bentuknya yang unik menyerupai cincin melambangkan keutuhan dan kebersamaan masyarakat Bali dalam setiap upacara adat maupun momen keluarga.
+                <span class="text-brand fw-semibold text-uppercase small" style="letter-spacing: 0.08em;">Kuliner Tradisional</span>
+                <h2 class="fw-bold text-cocoa mt-1 mb-3">Apa itu Kaliadrem?</h2>
+                <p class="text-muted mb-3">
+                    <strong>Kaliadrem</strong> adalah kue tradisional khas Bali yang bercita rasa manis legit dan gurih, dibuat dari perpaduan <strong>tepung beras, gula merah, dan kelapa parut</strong>.
                 </p>
-                <p class="text-muted" style="text-align: justify;">
-                    Dalam proses pembuatannya, Kaliadrem menggunakan bahan alami seperti tepung beras, santan, dan gula aren tanpa bahan pengawet.
-                    Cita rasa klasik ini telah diwariskan turun-temurun sebagai bagian dari kekayaan kuliner lokal Bali yang patut dilestarikan.
+                <p class="text-muted mb-3">
+                    Tampilannya khas berwarna cokelat keemasan hingga cokelat gelap dengan lubang di tengahnya—baik berbentuk segitiga maupun bulat menyerupai donat kecil atau kue cincin. Terkadang diberi taburan <strong>wijen putih</strong> untuk menambah aroma harum yang menggugah selera.
+                </p>
+                <p class="text-muted mb-0">
+                    Bentuknya yang berlubang menyerupai cincin melambangkan keutuhan dan kebersamaan masyarakat Bali dalam setiap upacara adat maupun momen hangat bersama keluarga.
                 </p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- UMKM SECTION -->
-<section class="umkm-section py-5 bg-light">
+<!-- UMKM SARI INTEN SECTION -->
+<section class="py-5 bg-cream-dark border-top border-bottom">
     <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-6 order-lg-2">
-                <img src="{{ asset('images/ruko.jpg') }}" alt="UMKM Sari Inten" class="img-fluid rounded-4 shadow-sm">
+                <img src="{{ asset('images/ruko.jpg') }}" alt="UMKM Sari Inten"
+                    class="img-fluid rounded-4 shadow-sm w-100 object-fit-cover" style="max-height: 420px;">
             </div>
             <div class="col-lg-6 order-lg-1">
-                <h2 class="fw-bold mb-3" style="color:#b45309;">Tentang UMKM Sari Inten</h2>
-                <p class="text-muted mb-4" style="text-align: justify;">
-                    <strong>UMKM Sari Inten</strong> adalah pelaku usaha lokal yang berkomitmen menghadirkan jajanan tradisional Bali dengan cita rasa otentik namun tetap higienis dan modern dalam kemasan.
-                    Berdiri sejak tahun 2015 di daerah Gianyar, Bali, Sari Inten terus berkembang menjadi salah satu produsen Kaliadrem yang dipercaya oleh masyarakat lokal maupun wisatawan.
+                <span class="text-brand fw-semibold text-uppercase small" style="letter-spacing: 0.08em;">Profil Usaha</span>
+                <h2 class="fw-bold text-cocoa mt-1 mb-3">Tentang UMKM Sari Inten</h2>
+                <p class="text-muted mb-3">
+                    <strong>UMKM Sari Inten</strong> adalah pelaku usaha lokal Bali yang berkomitmen menghadirkan Kaliadrem dengan cita rasa autentik, tanpa bahan pengawet, serta diproses secara higienis dengan kemasan modern.
                 </p>
-                <p class="text-muted" style="text-align: justify;">
-                    Dengan semangat *“Ngajegang Warisan Leluhur”* (menjaga warisan leluhur), Sari Inten tidak hanya menjual jajanan,
-                    tetapi juga memperkenalkan kekayaan budaya Bali kepada generasi muda dan pasar nasional.
+                <p class="text-muted mb-4">
+                    Dengan semangat <em>“Ngajegang Warisan Leluhur”</em> (menjaga warisan leluhur), Sari Inten terus memperkenalkan kekayaan kuliner Bali kepada generasi muda, masyarakat lokal, maupun wisatawan.
                 </p>
 
-                <div class="mt-4">
-                    <a href="{{ url('/shop') }}" class="btn btn-success rounded-pill px-4 py-2">
-                        <i class="bi bi-basket2 me-2"></i> Belanja Produk Kami
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('shop.index') }}" class="btn btn-brand rounded-pill px-4 py-2">
+                        <i class="bi bi-basket2 me-2"></i>Belanja Produk Kami
+                    </a>
+                    <a href="{{ url('/contact') }}" class="btn btn-outline-brand rounded-pill px-4 py-2">
+                        Hubungi Kami
                     </a>
                 </div>
             </div>
@@ -65,48 +76,53 @@
 <!-- VALUE SECTION -->
 <section class="py-5 text-center">
     <div class="container">
-        <h3 class="fw-bold mb-4" style="color:#b45309;">Nilai dan Komitmen Kami</h3>
+        <span class="text-brand fw-semibold text-uppercase small" style="letter-spacing: 0.08em;">Komitmen Kami</span>
+        <h2 class="fw-bold text-cocoa mt-1 mb-4">Nilai yang Kami Jaga</h2>
         <div class="row justify-content-center g-4">
             <div class="col-md-4">
-                <div class="p-4 bg-white rounded-4 shadow-sm h-100">
-                    <i class="bi bi-heart-fill text-danger fs-1 mb-3"></i>
-                    <h5 class="fw-semibold mb-2">Cinta Budaya Lokal</h5>
-                    <p class="text-muted mb-0">Kami menjaga keaslian rasa dan tradisi jajanan Bali agar tetap lestari.</p>
+                <div class="shipping-item h-100">
+                    <div class="shipping-img mx-auto mb-3">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+                    <h5 class="fw-bold text-cocoa mb-2">Cinta Budaya Lokal</h5>
+                    <p class="text-muted small mb-0">Menjaga keaslian resep dan tradisi jajanan Bali agar tetap lestari di setiap generasi.</p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="p-4 bg-white rounded-4 shadow-sm h-100">
-                    <i class="bi bi-emoji-smile-fill text-warning fs-1 mb-3"></i>
-                    <h5 class="fw-semibold mb-2">Kualitas Terbaik</h5>
-                    <p class="text-muted mb-0">Menggunakan bahan alami berkualitas dan diproses secara higienis.</p>
+                <div class="shipping-item h-100">
+                    <div class="shipping-img mx-auto mb-3">
+                        <i class="bi bi-patch-check-fill"></i>
+                    </div>
+                    <h5 class="fw-bold text-cocoa mb-2">Kualitas Terbaik</h5>
+                    <p class="text-muted small mb-0">Menggunakan tepung beras, gula merah, dan kelapa parut pilihan tanpa bahan pengawet.</p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="p-4 bg-white rounded-4 shadow-sm h-100">
-                    <i class="bi bi-people-fill text-success fs-1 mb-3"></i>
-                    <h5 class="fw-semibold mb-2">Dari UMKM untuk Negeri</h5>
-                    <p class="text-muted mb-0">Mendukung ekonomi lokal dan memberdayakan masyarakat sekitar.</p>
+                <div class="shipping-item h-100">
+                    <div class="shipping-img mx-auto mb-3">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5 class="fw-bold text-cocoa mb-2">Dari UMKM untuk Negeri</h5>
+                    <p class="text-muted small mb-0">Mendukung ekonomi lokal Bali dan memberdayakan perajin kue tradisional sekitar.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- STYLE -->
+@push('styles')
 <style>
     .about-hero {
         position: relative;
         background: url("{{ asset('images/jaje.jpg') }}") center center/cover no-repeat;
-        height: 60vh;
+        min-height: 46vh;
     }
 
     .about-hero .overlay {
         position: absolute;
         inset: 0;
-        background: rgba(0, 0, 0, 0.4);
+        background: linear-gradient(135deg, rgba(38, 20, 10, 0.82), rgba(180, 83, 9, 0.55));
     }
 </style>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
+@endpush
 @endsection

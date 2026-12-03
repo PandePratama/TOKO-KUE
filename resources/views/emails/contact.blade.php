@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesan Kontak dari JajanSnack</title>
+    <title>Pesan Kontak dari Sari Inten</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -75,7 +75,7 @@
 
         <div class="content">
             <p>Halo,</p>
-            <p>Anda menerima pesan baru melalui formulir kontak website JajanSnack:</p>
+            <p>Anda menerima pesan baru melalui formulir kontak website Sari Inten:</p>
 
             <div class="info-box">
                 <p><strong>Nama Pengirim:</strong> {{ $name }}</p>
@@ -92,7 +92,7 @@
         </div>
 
         <div class="footer">
-            <p>© {{ now()->year }} JajanSnack. Semua hak cipta dilindungi.</p>
+            <p>© {{ now()->year }} UMKM Sari Inten. Semua hak cipta dilindungi.</p>
             <p>Email ini dikirim secara otomatis dari sistem kontak website.</p>
         </div>
     </div>

@@ -1,130 +1,146 @@
 @extends('layouts.main')
 
-@section('title', $product->name . ' - JajanSnack')
+@section('title', $product->name . ' - Sari Inten')
 
 @push('meta')
 <meta name="description" content="{{ Str::limit($product->description, 155) }}">
 @endpush
 
 @section('content')
-<div class="container py-5">
-    <div class="row g-5 align-items-start">
+<div class="container py-4 py-md-5">
 
-        {{-- Gambar Produk --}}
-        <div class="col-md-6">
-            <div
-                class="border bg-light d-flex align-items-center justify-content-center rounded shadow-sm"
-                style="height: 500px; overflow: hidden;">
-                @if($product->primaryImage)
-                <img
-                    src="{{ asset('storage/' . $product->primaryImage->image_path) }}"
-                    alt="{{ $product->name }}"
-                    class="img-fluid"
-                    style="max-height: 480px; max-width: 100%; object-fit: contain;">
-                @else
-                <span class="text-muted"><i class="bi bi-image" style="font-size:4rem;"></i></span>
-                @endif
+    {{-- Breadcrumb --}}
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none text-muted">Beranda</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('shop.index') }}" class="text-decoration-none text-muted">Belanja</a></li>
+            <li class="breadcrumb-item active text-brand fw-semibold" aria-current="page">{{ $product->name }}</li>
+        </ol>
+    </nav>
+
+    <div class="bg-white rounded-4 border p-3 p-md-4 p-lg-5 shadow-sm">
+        <div class="row g-4 g-lg-5 align-items-start">
+
+            {{-- Gambar Produk --}}
+            <div class="col-md-6">
+                <div class="bg-cream-dark d-flex align-items-center justify-content-center rounded-4 overflow-hidden border"
+                    style="aspect-ratio: 1 / 1; max-height: 460px; width: 100%;">
+                    @if($product->primaryImage)
+                    <img src="{{ asset('storage/' . $product->primaryImage->image_path) }}"
+                        alt="{{ $product->name }}"
+                        class="w-100 h-100 object-fit-cover">
+                    @else
+                    <span class="text-muted text-center p-4">
+                        <i class="bi bi-image" style="font-size:4rem;"></i>
+                        <span class="d-block mt-2 small">Foto belum tersedia</span>
+                    </span>
+                    @endif
+                </div>
             </div>
-        </div>
 
-        {{-- Detail Produk --}}
-        <div class="col-md-6">
-            <h1 class="fw-bold fs-3">{{ $product->name }}</h1>
-
-            {{-- Harga --}}
-            <div class="mb-2">
-                <span class="fs-4 fw-bold" style="color:var(--accent,#b45309);">
-                    Rp {{ number_format($product->price, 0, ',', '.') }}
+            {{-- Detail Produk --}}
+            <div class="col-md-6">
+                <span class="badge rounded-pill mb-2 px-3 py-2" style="background-color: var(--si-amber-light); color: var(--si-amber-dark);">
+                    Kaliadrem Khas Bali • Sari Inten
                 </span>
-            </div>
 
-            {{-- Stok --}}
-            <div class="mb-3">
-                @if($product->stock_quantity > 0)
-                <span class="badge bg-success">Stok tersedia ({{ $product->stock_quantity }})</span>
-                @else
-                <span class="badge bg-danger">Stok Habis</span>
-                @endif
-            </div>
+                <h1 class="fw-bold fs-2 text-cocoa mb-2">{{ $product->name }}</h1>
 
-            {{-- Deskripsi --}}
-            <p class="text-muted">
-                {{ $product->description ?: 'Tidak ada deskripsi untuk produk ini.' }}
-            </p>
-
-            @if($product->stock_quantity > 0)
-            {{-- Form Tambah ke Keranjang --}}
-            <form action="{{ route('cart.store') }}" method="POST" class="d-flex align-items-center flex-wrap gap-3 mb-3">
-                @csrf
-
-                <input type="hidden" name="product_id" value="{{ $product->id }}">
-
-                {{-- Quantity (Minimal 20) --}}
-                <div class="input-group" style="max-width: 160px;">
-                    <button type="button" class="btn btn-outline-secondary" id="decrease">−</button>
-                    <input
-                        type="number"
-                        name="quantity"
-                        value="20"
-                        min="20"
-                        step="1"
-                        class="form-control text-center fw-bold"
-                        required>
-                    <button type="button" class="btn btn-outline-secondary" id="increase">+</button>
+                {{-- Harga --}}
+                <div class="mb-3">
+                    <span class="fs-3 fw-bold text-brand">
+                        Rp {{ number_format($product->price, 0, ',', '.') }}
+                    </span>
+                    <span class="text-muted small">/ pcs</span>
                 </div>
 
-                {{-- Add to Cart --}}
-                <button type="submit"
-                    class="btn fw-bold text-white rounded-pill px-4"
-                    style="background-color: var(--accent,#b45309);">
-                    <i class="bi bi-cart me-1"></i> Tambah ke Keranjang
-                </button>
-            </form>
-            @else
-            <div class="alert alert-warning rounded-3">
-                Produk ini sedang kehabisan stok.
-            </div>
-            @endif
+                {{-- Stok & Info Pre-order --}}
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    @if($product->stock_quantity > 0)
+                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2">
+                        <i class="bi bi-check-circle me-1"></i>Stok tersedia ({{ $product->stock_quantity }})
+                    </span>
+                    @else
+                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-2">
+                        <i class="bi bi-x-circle me-1"></i>Stok Habis
+                    </span>
+                    @endif
+                    <span class="badge bg-light text-dark border rounded-pill px-3 py-2">
+                        <i class="bi bi-box-seam me-1 text-brand"></i>Min. order 20 pcs
+                    </span>
+                    <span class="badge bg-light text-dark border rounded-pill px-3 py-2">
+                        <i class="bi bi-calendar-event me-1 text-brand"></i>Pre-order min. H-3
+                    </span>
+                </div>
 
-            {{-- Wishlist (separate form) --}}
-            <form action="{{ route('wishlist.add', $product->id) }}" method="POST" class="d-inline">
-                @csrf
-                <button type="submit" class="btn btn-outline-secondary rounded-pill px-4">
-                    <i class="bi bi-heart me-1"></i> Simpan ke Wishlist
-                </button>
-            </form>
+                {{-- Deskripsi --}}
+                <p class="text-muted mb-4">
+                    {{ $product->description ?: 'Kaliadrem tradisional khas Bali buatan UMKM Sari Inten, bercita rasa manis legit dan gurih dari tepung beras, gula merah, dan kelapa parut.' }}
+                </p>
+
+                @if($product->stock_quantity > 0)
+                {{-- Form Tambah ke Keranjang --}}
+                <form action="{{ route('cart.store') }}" method="POST" class="mb-3">
+                    @csrf
+                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+
+                    <label class="form-label small fw-semibold text-cocoa">Jumlah Pesanan (Min. 20 pcs)</label>
+                    <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3">
+                        <div class="input-group" style="max-width: 170px;">
+                            <button type="button" class="btn btn-outline-secondary py-2" id="decrease" aria-label="Kurangi jumlah">−</button>
+                            <input type="number" name="quantity" value="20" min="20" step="1"
+                                class="form-control text-center fw-bold py-2" required>
+                            <button type="button" class="btn btn-outline-secondary py-2" id="increase" aria-label="Tambah jumlah">+</button>
+                        </div>
+
+                        <button type="submit" class="btn btn-brand rounded-pill px-4 py-2 flex-grow-1">
+                            <i class="bi bi-cart-plus me-2"></i>Tambah ke Keranjang
+                        </button>
+                    </div>
+                </form>
+                @else
+                <div class="alert alert-warning rounded-4 mb-3">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Produk ini sedang kehabisan stok.
+                </div>
+                @endif
+
+                {{-- Wishlist --}}
+                <form action="{{ route('wishlist.add', $product->id) }}" method="POST" class="d-grid d-sm-inline-block">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-brand rounded-pill px-4 py-2">
+                        <i class="bi bi-heart me-1"></i> Simpan ke Wishlist
+                    </button>
+                </form>
+
+                {{-- Highlight Bahan --}}
+                <div class="mt-4 p-3 rounded-4 bg-cream border">
+                    <h6 class="fw-bold text-cocoa mb-2 small text-uppercase" style="letter-spacing: 0.05em;">Keunggulan Produk</h6>
+                    <ul class="list-unstyled small text-muted mb-0 d-flex flex-column gap-1">
+                        <li><i class="bi bi-check2 text-success me-2"></i>Bahan alami: tepung beras, gula merah, kelapa parut &amp; wijen putih</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i>Tanpa bahan pengawet &amp; dibuat segar sesuai pesanan</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i>Cocok untuk upacara adat, suguhan tamu, dan oleh-oleh Bali</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 
     {{-- ===== Produk Terkait ===== --}}
     @if($related->isNotEmpty())
-    <hr class="my-5">
-    <h4 class="fw-bold mb-4" style="color:var(--primary,#7f574c);">
-        <i class="bi bi-grid me-2"></i>Produk Lainnya
-    </h4>
-    <div class="row g-4">
-        @foreach($related as $r)
-        <div class="col-6 col-md-3">
-            <a href="{{ route('product.detail', $r->id) }}" class="text-decoration-none">
-                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
-                    @if($r->primaryImage)
-                    <img src="{{ Storage::url($r->primaryImage->image_path) }}"
-                        alt="{{ $r->name }}" class="card-img-top"
-                        style="height:180px;object-fit:cover;" loading="lazy">
-                    @else
-                    <div class="bg-light d-flex align-items-center justify-content-center"
-                        style="height:180px;"><i class="bi bi-image text-muted fs-2"></i></div>
-                    @endif
-                    <div class="card-body p-3">
-                        <h6 class="fw-semibold text-dark mb-1">{{ $r->name }}</h6>
-                        <span class="fw-bold" style="color:var(--accent,#b45309);">
-                            Rp {{ number_format($r->price, 0, ',', '.') }}
-                        </span>
-                    </div>
-                </div>
+    <div class="mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-cocoa mb-0">Varian Kaliadrem Lainnya</h3>
+            <a href="{{ route('shop.index') }}" class="text-brand fw-semibold text-decoration-none small">
+                Lihat Semua <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
-        @endforeach
+        <div class="row g-3 g-md-4">
+            @foreach($related as $r)
+            <div class="col-6 col-md-3">
+                @include('components.product-card', ['product' => $r])
+            </div>
+            @endforeach
+        </div>
     </div>
     @endif
 </div>
@@ -138,7 +154,7 @@
         if (!qtyInput) return;
         const MIN_QTY = 20;
 
-        qtyInput.addEventListener("input", function() {
+        qtyInput.addEventListener("change", function() {
             if (parseInt(this.value) < MIN_QTY || isNaN(parseInt(this.value))) {
                 this.value = MIN_QTY;
             }

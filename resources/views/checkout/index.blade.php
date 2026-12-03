@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Checkout - JajanSnack')
+@section('title', 'Checkout - Sari Inten')
 
 @section('content')
 <div class="container py-5">
@@ -63,7 +63,7 @@
                             <ul class="list-unstyled mb-2">
                                 <li><strong>🏦 Bank:</strong> BCA</li>
                                 <li><strong>💳 No. Rekening:</strong> 1234567890</li>
-                                <li><strong>👤 Atas Nama:</strong> Jajan Snack Indonesia</li>
+                                <li><strong>👤 Atas Nama:</strong> UMKM Sari Inten</li>
                             </ul>
                             <small class="text-muted">Silakan lakukan transfer ke rekening di atas dan unggah bukti transfer di bawah ini.</small>
                         </div>
@@ -140,6 +140,4 @@
     });
 </script>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-<link rel="stylesheet" href="{{ asset('css/style.css') }}">
 @endsection
